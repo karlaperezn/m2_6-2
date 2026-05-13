@@ -4,8 +4,33 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
+    <link rel="stylesheet" href="index.css">
 </head>
 <body>
-    
+    <h2>Colección de libros</h2>
+
+    <section id="forms">
+        <!-- Actualizar listado -->
+        <div>
+            <button onclick="actualizarLibros()">Actualizar libros</button>
+        </div>
+        <!-- Buscar libro -->
+        <div>
+            <label for="tituloBuscado">Busca libro por título</label>
+            <input type="text" id="tituloBuscado">
+            <button onclick="buscarLibro()">Buscar</button>
+        </div>
+        <!-- Agregar libros -->
+        <div>
+            <label for="tituloAgregar">Agrega un nuevo libro</label>
+            <input type="text" id="tituloAgregar">
+            <button onclick="agregarLibro()">Agregar</button>
+        </div>
+
+    </section>
+
+
+    <section id="coleccionLibros"></section>
+    <script sr></script>
 </body>
 </html>

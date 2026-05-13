@@ -28,46 +28,53 @@ async function start() {
 start();
 
 //Coleccion completa
-
 app.get("/api/libros", async (req, res) => {
-  let biblioteca = await db.collection("libros").find().toArray();
+  const biblioteca = await db.collection("libros").find().toArray();
 
   res.send(biblioteca);
 });
 
 //Libro solicitado
-app.get("/api/libros/:libro", async (req, res) => {
-  let libro = req.params.libro;
+app.get("/api/libros/:titulo", async (req, res) => {
+  const titulo = req.params.titulo;
   const libroSolicitado = await db
     .collection("libros")
-    .find({ titulo: libro })
+    .findOne({ titulo: titulo})
     .toArray();
 
-  res.send(libroSolicitado);
+  res.send({data: libroSolicitado});
 });
 
 //Añadir nuevo libro
 app.post("/api/nuevoLibro/:titulo", async (req, res) => {
-  let titulo = req.params.titulo;
-  const nuevoLibro = await db.collection("libros").insertOne({titulo: titulo, estado: "sin leer"})
+  const titulo = req.params.titulo;
+  const nuevoLibro = { titulo: titulo, estado: "sin leer" }
+  const response = await db
+    .collection("libros")
+    .insertOne(nuevoLibro);
 
-  res.send(nuevoLibro)
+  res.send({data: response, status: 200, message: "Libro agregado"});
 });
 
 //Modificar estado
-app.put("/api/editarLibro/:titulo", async (req, res) => {
-    let titulo = req.params.titulo;
-    const estadoLeido = await db.collection("libros").updateOne({titulo: titulo}, {$set: {estado: "Leído"}})
+app.put("/api/editarLibro/:titulo/", async (req, res) => {
+  const titulo = req.params.titulo;
 
-    res.send(estadoLeido)
-})
+  const estadoLeido = await db
+    .collection("libros")
+    .updateOne({ titulo: titulo }, { $set: { estado: "Leído" } });
+
+  res.send({data: estadoLeido});
+});
 
 //Borrar libro
 app.delete("/api/borrarLibro/:titulo", async (req, res) => {
-    let titulo = req.params.titulo;
-    const borrarLibro = await db.collection("libros").deleteOne({titulo: titulo})
+  const titulo = req.params.titulo;
+  const borrarLibro = await db
+    .collection("libros")
+    .deleteOne({ titulo: titulo });
 
-    res.send(borrarLibro)
-})
+  res.send({data: borrarLibro});
+});
 
 //

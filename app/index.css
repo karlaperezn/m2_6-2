@@ -1,0 +1,16 @@
+/* --- Reset CSS Básico y Moderno --- */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased; /* Mejora renderizado de fuente */
+  font-family: Helvetica, sans-serif;
+}
+
+.cardlibro {
+    padding: 1rem;
+}
